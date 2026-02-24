@@ -3,20 +3,11 @@
   "tree": {
     "$className": "DataModel",
 
-    "ReplicatedStorage": {
-      "Shared": {
-        "$path": "src/shared"
-      }
-    },
 
     "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "$path": "src/client"
+      "StarterCharacterScripts": {
+        "$path": "src"
       }
-    },
-
-    "ServerScriptService": {
-      "$path": "src/server"
     }
   }
 }
