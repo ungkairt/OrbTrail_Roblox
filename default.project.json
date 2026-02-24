@@ -1,0 +1,22 @@
+{
+  "name": "OrbTrail",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$path": "src/client"
+      }
+    },
+
+    "ServerScriptService": {
+      "$path": "src/server"
+    }
+  }
+}
