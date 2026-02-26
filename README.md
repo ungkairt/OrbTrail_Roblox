@@ -11,7 +11,10 @@ rojo build -o "OrbTrail.rbxlx"
 Next, open `OrbTrail.rbxlx` in Roblox Studio and start the Rojo server:
 
 ```bash
-rojo serve
+.\rojo init
+```
+```bash
+ .\rojo serve
 ```
 
 For more help, check out [the Rojo documentation](https://rojo.space/docs).

@@ -7,11 +7,11 @@ local TailModule = require(script.Parent:WaitForChild("TailModule"))
 local OrbRepelModule = require(script.Parent:WaitForChild("OrbRepelModule"))
 TailModule:Initialize(character)
 
-local STIFFNESS = 0.15
-local DAMPING = 0.75
-local HISTORY_SPACING = 15
+local STIFFNESS = 0.08      -- ลดลง = ตามช้าลง นุ่มขึ้น
+local DAMPING = 0.85        -- เพิ่มขึ้น = หยุดสั่นไวขึ้น
+local HISTORY_SPACING = 10  -- ลดลง = orb แต่ละตัวชิดกันขึ้นดูเป็นสายมากขึ้น
 local LEAD_OFFSET = 3
-local BEHIND_DISTANCE = 5 -- leadPart ห่างข้างหลังตัวละครกี่ studs
+local BEHIND_DISTANCE = 4
 
 local positionHistory = {}
 
@@ -35,7 +35,7 @@ end
 RunService.RenderStepped:Connect(function(deltaTime)
 	-- อัปเดต leadPart ก่อน
 	local behindPosition = humanoidRootPart.Position - humanoidRootPart.CFrame.LookVector * BEHIND_DISTANCE
-	local moveForce = (behindPosition - leadPart.Position) * 0.2
+	local moveForce = (behindPosition - leadPart.Position) * 0.12
 	leadPart.Position = leadPart.Position + moveForce
 
 	-- บันทึก leadPart แทน humanoidRootPart
@@ -56,9 +56,9 @@ RunService.RenderStepped:Connect(function(deltaTime)
 			local velocity = TailModule.segmentVelocities[i]
 
 			local force = (targetPos - currentPos) * STIFFNESS
-			velocity += force
+			velocity += force * (deltaTime * 60) -- normalize ตาม framerate
 			velocity *= DAMPING
-			currentPos += velocity
+			currentPos += velocity * (deltaTime * 60)
 
 			TailModule.segmentVelocities[i] = velocity
 			segment.Position = currentPos

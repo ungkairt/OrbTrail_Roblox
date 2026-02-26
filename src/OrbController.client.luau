@@ -1,3 +1,5 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local updateSegmentEvent = ReplicatedStorage:WaitForChild("UpdateSegmentCount")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
@@ -39,6 +41,7 @@ RunService.Heartbeat:Connect(function()
 			table.remove(orbs, i)
 			orb:Destroy()
 			TailModule:AddSegment()
+			updateSegmentEvent:FireServer(#TailModule.tailSegments)
 		end
 	end
 end)

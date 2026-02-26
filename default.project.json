@@ -3,10 +3,23 @@
   "tree": {
     "$className": "DataModel",
 
-
     "StarterPlayer": {
       "StarterCharacterScripts": {
         "$path": "src"
+      }
+    },
+
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "LeaderboardServer": {
+        "$path": "server"
+      }
+    },
+
+    "StarterGui": {
+      "$className": "StarterGui",
+      "LeaderboardGui": {
+        "$path": "gui"
       }
     }
   }

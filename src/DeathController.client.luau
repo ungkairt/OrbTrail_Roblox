@@ -51,6 +51,7 @@ local function checkSelfCollision()
 	return false
 end
 
+--[[
 RunService.Heartbeat:Connect(function()
 	if DEATH_COOLDOWN then return end
 	if checkSelfCollision() then
@@ -61,3 +62,4 @@ RunService.Heartbeat:Connect(function()
 		end)
 	end
 end)
+]]
