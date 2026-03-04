@@ -49,3 +49,36 @@ end)
 for i = 1, 20 do
 	createOrb()
 end
+
+local OrbDropped = ReplicatedStorage:WaitForChild("OrbDropped")
+
+OrbDropped.OnClientEvent:Connect(function(dropCount)
+	for i = 1, dropCount do
+		if #TailModule.tailSegments == 0 then
+			-- ไม่มี orb เหลือ = ตาย
+			-- ใส่ logic ตายตรงนี้
+			break
+		end
+		-- เอา orb ตัวสุดท้ายออกแล้วทำให้มันกระจาย
+		local last = table.remove(TailModule.tailSegments)
+		table.remove(TailModule.segmentVelocities)
+		if last then
+			last.Anchored = false
+			local bv = Instance.new("BodyVelocity")
+			bv.Velocity = Vector3.new(
+				math.random(-20, 20),
+				math.random(10, 25),
+				math.random(-20, 20)
+			)
+			bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+			bv.Parent = last
+			game:GetService("Debris"):AddItem(bv, 0.3)
+			-- เก็บได้หลัง 3 วิ
+			task.delay(3, function()
+				if last and last.Parent then
+					last.Anchored = true
+				end
+			end)
+		end
+	end
+end)
