@@ -15,7 +15,7 @@ local OrbDropped = ReplicatedStorage:WaitForChild("OrbDropped")
 local MAX_CHARGE = 5
 local SMALL_SIZE = 1.5
 local BIG_SIZE = 1.5 * (5 ^ (1/3)) * 2
-local SHOOT_POWER = 80
+local SHOOT_POWER = 200
 
 local isCharging = false
 local chargeStart = 0
@@ -88,7 +88,7 @@ local function fireOrb(isCharged)
 	bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)
 	bv.Parent = projectile
 
-	game:GetService("Debris"):AddItem(bv, 0.15)
+	game:GetService("Debris"):AddItem(bv, 0.5)
 	FireAttack:FireServer(projectile, dropCount)
 
 	task.delay(5, function()

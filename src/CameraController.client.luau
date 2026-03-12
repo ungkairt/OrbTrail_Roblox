@@ -78,20 +78,44 @@ UserInputService.InputBegan:Connect(function(input, gpe)
 			UserInputService.MouseIconEnabled = isAltMode
 			crosshairFrame.Visible = not isAltMode
 			if isAltMode then
+				local savedCFrame = camera.CFrame
+				player.CameraMaxZoomDistance = DISTANCE
+				player.CameraMinZoomDistance = DISTANCE
 				camera.CameraType = Enum.CameraType.Custom
 				UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+				camera.CFrame = savedCFrame
 			else
+				player.CameraMaxZoomDistance = MAX_DISTANCE  -- คืนให้ scroll ได้
+				player.CameraMinZoomDistance = MIN_DISTANCE
 				camera.CameraType = Enum.CameraType.Scriptable
 				UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+				local _, yaw, _ = camera.CFrame:ToEulerAnglesYXZ()
+				angleX = math.deg(yaw) + 180
+				-- sync DISTANCE จากกล้อง Roblox
+				DISTANCE = math.clamp(
+					(camera.CFrame.Position - humanoidRootPart.Position).Magnitude,
+					MIN_DISTANCE, MAX_DISTANCE
+				)
 			end
 		end
+
+		-- เพิ่มกลับเข้ามา
 		if input.KeyCode == Enum.KeyCode.Q then
 			sideSign = sideSign * -1
 		end
 	end
 end)
 
+-- ค่า zoom
+local MIN_DISTANCE = 10
+local MAX_DISTANCE = 50
+
+-- scroll zoom
 UserInputService.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseWheel then
+		if isAltMode then return end
+		DISTANCE = math.clamp(DISTANCE - input.Position.Z * 3, MIN_DISTANCE, MAX_DISTANCE)
+	end
 	if isAltMode then return end
 	if input.UserInputType ~= Enum.UserInputType.MouseMovement then return end
 	angleX = angleX - input.Delta.X * SENSITIVITY
